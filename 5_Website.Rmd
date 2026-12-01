@@ -13,7 +13,7 @@ source(here::here("R", "io.R"))
 
 # Welcome
 
-This is an optional step after the analysis for the paper *"Knowledge Gaps and Sequencing Priorities for Mammalian eDNA Metabarcoding in the World's Largest Tropical Forest Country"*. It does not change any result in the paper.
+This is an optional step after the analysis for the paper *"Knowledge Gaps and Sequencing Priorities for Mammalian eDNA Metabarcoding in the World's Largest Tropical Country"*. It does not change any result in the paper.
 
 It writes the data for the interactive website in `docs/` (served with GitHub Pages): the priority list of all 731 species, the species in each 25 × 25 km grid cell, the map outlines, and the reference sequences of Brazilian mammals per primer. The website itself (`docs/index.html` and `docs/assets/`) is static and does not need to be rebuilt; this document only replaces the files in `docs/data/`.
 
@@ -33,7 +33,7 @@ It writes the data for the interactive website in `docs/` (served with GitHub Pa
 
 **Settings** (chunk "Settings" below): Zenodo DOI, repository, article DOI (ADD THIS ONCE PUBLISHED).
 
-**Corrections.** Wrong photos can be rectified with `photo_overrides`. Wrong or missing descriptions can be rectified with `summary_overrides`. Wrong common names can be rectified with `common_name_overrides`. If any of these are changedm the documents needs to be re-rendered and pushed.
+**Corrections.** Wrong photos can be rectified with `photo_overrides`. Wrong or missing descriptions can be rectified with `summary_overrides`. Wrong common names can be rectified with `common_name_overrides`. If any of these are changed, the documents needs to be re-rendered and pushed.
 
 **Online data are cached** in `output/cache/` (`website_links.rds`, `website_photos.rds`, `website_summaries.rds`, `website_summaries_pt.rds`). Delete a file, or set `rebuild_cache <- TRUE`, to query the online sources again.
 
@@ -87,7 +87,7 @@ load_step("4_Barcoding_priorities", c(
 
 ```{r}
 
-site_version <- "1.0.0"
+site_version <- "1.1.0"
 zenodo_doi   <- "10.5281/zenodo.23365811"
 repository   <- "https://github.com/ThomasLuypaert/brazil-mammal-edna-priorities"
 article_doi  <- ""                    # ADD HERE ONCE PUBLISHED

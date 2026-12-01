@@ -14,7 +14,7 @@ source(here::here("R", "figures.R"))
 
 # Welcome
 
-This is Part 1 of the analysis for the paper *"Knowledge Gaps and Sequencing Priorities for Mammalian eDNA Metabarcoding in the World's Largest Tropical Forest Country"*. It follows step 0 (`0_Get_reference_data/`), in which the primer-specific reference databases are built from MIDORI2 with CRABS.
+This is Part 1 of the analysis for the paper *"Knowledge Gaps and Sequencing Priorities for Mammalian eDNA Metabarcoding in the World's Largest Tropical Country"*. It follows step 0 (`0_Get_reference_data/`), in which the primer-specific reference databases are built from MIDORI2 with CRABS.
 
 In this document, we prepare the reference sequences and the associated species metadata (taxonomy, synonyms, phylogenies, conservation status, traits and range-based covariates) for all downstream analyses.
 

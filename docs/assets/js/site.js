@@ -704,7 +704,7 @@
         },
         { title: "BPS", columns: [num("bg", t("chip_global")), num("bl", t("chip_local"))] },
         { title: t("col_ed"), columns: [num("eg", t("chip_global"), 2), num("el", t("chip_local"), 2)] },
-        { title: t("col_ext"), columns: [num("ge", "GE₂"), num("le", "LE₂")] },
+        { title: t("col_ext"), columns: [num("ge", "GE₂"), num("le", "NE₂")] },
         num("po", "PO"),
         { title: t("col_np"), field: "np", hozAlign: "right", cssClass: "num", sorter: "number", width: 110,
           formatter: (cell) => `${cell.getValue()}/10` }
@@ -733,10 +733,10 @@
   // Citation
 
   const AUTHORS = [
-    ["Luypaert", "Thomas", "T."], ["Farias", "Izeni Pires", "I. P."], ["Hrbek", "Tomas", "T."],
-    ["Peres", "Carlos A.", "C. A."], ["Haugaasen", "Torbjørn", "T."]
+    ["Luypaert", "Thomas", "T."], ["Peres", "Carlos A.", "C. A."], ["Farias", "Izeni Pires", "I. P."],
+    ["Hrbek", "Tomas", "T."], ["Haugaasen", "Torbjørn", "T."]
   ];
-  const ARTICLE_TITLE = "Knowledge gaps and sequencing priorities for mammalian eDNA metabarcoding in the world’s largest tropical forest country";
+  const ARTICLE_TITLE = "Knowledge gaps and sequencing priorities for mammalian eDNA metabarcoding in the world’s largest tropical country";
 
   function buildCitations(fmtName) {
     const fmtSel = fmtName || $(".cite-tabs [aria-selected='true']").dataset.fmt;
@@ -1091,7 +1091,7 @@
       counts.set(k, (counts.get(k) || 0) + 1);
     }
     const primerNames = sel.primers.map((id) => meta.primers.find((p) => p.id === id).name);
-    const head = ["species", "common_name", "order", "family", "range_map_overlaps_cell", "global_category", "local_category"]
+    const head = ["species", "common_name", "order", "family", "range_map_overlaps_cell", "global_category", "national_category"]
       .concat(primerNames.map((n) => `sequences_${n}`));
     const list = species.filter(keep).sort((a, b) => a.o.localeCompare(b.o) || a.b.localeCompare(b.b));
     const lines = [csvRow(head)].concat(list.map((s) => csvRow([s.b, s.c, s.o, s.f, s.rm ? "yes" : "no (no range map)", s.gc, s.lc]
@@ -1111,7 +1111,7 @@
       text = rows.map((r) => `>${r.acc}|${r.sp.b.replace(/ /g, "_")}|${locus(r.primer).name}|${locus(r.primer).locus}|${r.sp.o}\n${r.seq}`).join("\n") + "\n";
       type = "text/plain"; ext = "fasta";
     } else {
-      const head = ["accession", "species", "order", "primer", "locus", "ambiguous", "global_category", "local_category", "sequence"];
+      const head = ["accession", "species", "order", "primer", "locus", "ambiguous", "global_category", "national_category", "sequence"];
       text = [csvRow(head)].concat(rows.map((r) => csvRow([r.acc, r.sp.b, r.sp.o, locus(r.primer).name, locus(r.primer).locus,
         r.amb ? "yes" : "no", r.sp.gc, r.sp.lc, r.seq]))).join("\n") + "\n";
       type = "text/csv"; ext = "csv";

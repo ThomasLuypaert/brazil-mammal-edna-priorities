@@ -60,7 +60,7 @@
           <legend data-i18n="ctl_persp">Perspective</legend>
           <label><input type="radio" name="persp" value="either" checked><span data-i18n="persp_either">Either</span></label>
           <label><input type="radio" name="persp" value="global"><span data-i18n="persp_global">Global</span></label>
-          <label><input type="radio" name="persp" value="local"><span data-i18n="persp_local">Local (Brazil)</span></label>
+          <label><input type="radio" name="persp" value="local"><span data-i18n="persp_local">National (Brazil)</span></label>
         </fieldset>
         <div class="map-tools">
           <label class="species-find">
@@ -92,10 +92,10 @@
         <aside class="panel" id="panel" aria-live="polite">
           <div id="panel-empty" class="panel-empty">
             <h3 data-i18n="panel_select">Select a grid cell</h3>
-            <p data-i18n="panel_intro">The species whose range overlaps the cell are listed here, with their category from the global and the local (Brazilian) perspective.</p>
+            <p data-i18n="panel_intro">The species whose range overlaps the cell are listed here, with their category from the global and the national (Brazilian) perspective.</p>
             <table class="summary-table" id="summary-table">
               <caption data-i18n="summary_caption">Priority species in Brazil</caption>
-              <thead><tr><th scope="col" data-i18n="col_category">Category</th><th scope="col" data-i18n="persp_global">Global</th><th scope="col" data-i18n="local">Local</th></tr></thead>
+              <thead><tr><th scope="col" data-i18n="col_category">Category</th><th scope="col" data-i18n="persp_global">Global</th><th scope="col" data-i18n="local">National</th></tr></thead>
               <tbody></tbody>
             </table>
             <p class="note" id="range-note"></p>
@@ -137,10 +137,10 @@
       <details class="definitions">
         <summary data-i18n="defs_summary">Column definitions</summary>
         <dl>
-          <dt data-i18n="def_cat_t">Global and local category</dt><dd data-i18n="def_cat">Priority category from the global perspective (IUCN Red List, global mammal phylogeny) and the local perspective (SALVE national red list, Brazilian mammal phylogeny). Highest and near priority species are threatened; research priority species are Data Deficient or unassessed; watch priority species are Least Concern or Near Threatened.</dd>
+          <dt data-i18n="def_cat_t">Global and national category</dt><dd data-i18n="def_cat">Priority category from the global perspective (IUCN Red List, global mammal phylogeny) and the national perspective (SALVE national red list, Brazilian mammal phylogeny). Highest and near priority species are threatened; research priority species are Data Deficient or unassessed; watch priority species are Least Concern or Near Threatened.</dd>
           <dt>BPS</dt><dd data-i18n="def_bps">Barcoding Priority Score: evolutionary distinctiveness (ED₂) × extinction probability × probability of omission from reference databases (PO). Median across posterior draws and trees.</dd>
           <dt>ED₂</dt><dd data-i18n="def_ed">Evolutionary distinctiveness, in million years, on the global or Brazilian phylogeny.</dd>
-          <dt data-i18n="def_ge_t">GE₂ and LE₂</dt><dd data-i18n="def_ge">Probability of extinction over 50 years, from the IUCN Red List (GE₂) or SALVE (LE₂).</dd>
+          <dt data-i18n="def_ge_t">GE₂ and NE₂</dt><dd data-i18n="def_ge">Probability of extinction over 50 years, from the IUCN Red List (GE₂) or SALVE (NE₂).</dd>
           <dt>PO</dt><dd data-i18n="def_po">Modelled probability that the species lacks a reference sequence, across the 10 primers.</dd>
           <dt data-i18n="def_np_t">Primers with sequences</dt><dd data-i18n="def_np">Number of the 10 primers for which the species has at least one reference sequence.</dd>
         </dl>
@@ -181,10 +181,10 @@
                 <option value="g:research" data-i18n="opt_g_res">Research priority (global)</option>
                 <option value="g:watch" data-i18n="opt_g_watch">Watch priority (global)</option>
               </optgroup>
-              <optgroup label="Local perspective" data-i18n-label="opt_local_group">
-                <option value="l:conservation" data-i18n="opt_l_cons">Conservation priority (local)</option>
-                <option value="l:research" data-i18n="opt_l_res">Research priority (local)</option>
-                <option value="l:watch" data-i18n="opt_l_watch">Watch priority (local)</option>
+              <optgroup label="National perspective" data-i18n-label="opt_local_group">
+                <option value="l:conservation" data-i18n="opt_l_cons">Conservation priority (national)</option>
+                <option value="l:research" data-i18n="opt_l_res">Research priority (national)</option>
+                <option value="l:watch" data-i18n="opt_l_watch">Watch priority (national)</option>
               </optgroup>
             </select>
           </label>
@@ -239,7 +239,7 @@
     <div class="wrap about-grid">
       <div>
         <h2 id="about-heading" data-i18n="nav_about">About</h2>
-        <p data-i18n-html="about_1">This site accompanies Luypaert, Farias, Hrbek, Peres &amp; Haugaasen (2026), <em>Knowledge gaps and sequencing priorities for mammalian eDNA metabarcoding in the world’s largest tropical forest country</em>, Nature Communications. The priority lists correspond to Tables S4 and S5, and the maps to Fig. 5.</p>
+        <p data-i18n-html="about_1">This site accompanies Luypaert, Peres, Farias, Hrbek &amp; Haugaasen (2026), <em>Knowledge gaps and sequencing priorities for mammalian eDNA metabarcoding in the world’s largest tropical country</em>, Nature Communications. The priority lists correspond to Tables S4 and S5, and the maps to Fig. 5.</p>
         <p id="about-ranges"></p>
         <p data-i18n="about_3">Common names are from the Mammal Diversity Database. Red List categories are from the IUCN Red List (version 2025-2) and SALVE.</p>
         <p data-i18n-html="about_4">Species photos are from <a href="https://www.inaturalist.org" target="_blank" rel="noopener">iNaturalist</a> and <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a>, and are used under the open licences of their authors. Hover over a photo to see it larger, with a short description from Wikipedia (CC BY-SA 4.0) and the photo’s author and licence, or select it to open the original. Species without an openly licensed photo are shown with a placeholder. Photos are matched by species name and may occasionally be misidentified; please let us know through the code repository if you spot an error.</p>
@@ -247,7 +247,7 @@
       </div>
       <div class="cite">
         <h3 data-i18n="how_to_cite">How to cite</h3>
-        <p id="citation-text">Luypaert T., Farias I.P., Hrbek T., Peres C.A. &amp; Haugaasen T. (2026). Knowledge gaps and sequencing priorities for mammalian eDNA metabarcoding in the world’s largest tropical forest country. <em>Nature Communications</em>.</p>
+        <p id="citation-text">Luypaert T., Peres C.A., Farias I.P., Hrbek T. &amp; Haugaasen T. (2026). Knowledge gaps and sequencing priorities for mammalian eDNA metabarcoding in the world’s largest tropical country. <em>Nature Communications</em>.</p>
         <p><button type="button" class="button button-small" data-open-cite data-i18n="cite_formats">Cite (text, BibTeX, RIS)</button></p>
         <p><span data-i18n="code_data">Code and data:</span> <a class="zenodo-link" href="#" data-i18n="zenodo_archive">Zenodo archive</a>, <a class="repo-link" href="#">GitHub</a>.</p>
         <p class="note" id="version-note"></p>

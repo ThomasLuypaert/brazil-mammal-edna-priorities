@@ -1,25 +1,25 @@
-# Knowledge gaps and sequencing priorities for mammalian eDNA metabarcoding in the world's largest tropical forest country
+# Knowledge gaps and sequencing priorities for mammalian eDNA metabarcoding in the world's largest tropical country
 
 Code and data for:
 
-> Luypaert T., Farias I.P., Hrbek T., Peres C.A. & Haugaasen T. (2026). Knowledge gaps and sequencing priorities for mammalian eDNA metabarcoding in the world's largest tropical forest country. *Nature Communications* [in review].
+> Luypaert T., Peres C.A., Farias I.P., Hrbek T. & Haugaasen T. (2026). Knowledge gaps and sequencing priorities for mammalian eDNA metabarcoding in the world's largest tropical country. *Nature Communications* [in review].
 
 Archived version (Zenodo): [10.5281/zenodo.23365811](https://doi.org/10.5281/zenodo.23365811)\
 Interactive website: <https://thomasluypaert.github.io/brazil-mammal-edna-priorities/>
 
 ## Overview
 
-The pipeline quantifies reference database completeness for 731 Brazilian mammal species across 10 eDNA metabarcoding primers targeting four mitochondrial loci (12S, 16S, COI, CytB), models the drivers of omission from reference databases, and derives a Barcoding Priority Score (BPS) to identify sequencing priorities from a global and a local (Brazilian) perspective.
+The pipeline quantifies reference database completeness for 731 Brazilian mammal species across 10 eDNA metabarcoding primers targeting four mitochondrial loci (12S, 16S, COI, CytB), models the drivers of omission from reference databases, and derives a Barcoding Priority Score (BPS) to identify sequencing priorities from a global and a national (Brazilian) perspective. In the code, file names and column names, "local" refers to the national (Brazilian) perspective of the paper; for example, LE2 in the code corresponds to NE2 in the paper.
 
 | Step | File | Description | Main outputs |
 |------------------|------------------|------------------|------------------|
 | 0 | `0_Get_reference_data/` | Download MIDORI2 sequences and build primer-specific reference databases with CRABS | `data/CRABS/` |
 | 1 | `1_Prepare_data.Rmd` | Read the reference databases and trace the source of their sequences. Harmonise the species list, synonyms, phylogenies, IUCN status, traits and range-based covariates | `output/intermediate/1_Prepare_data.rds`, Fig. S1 |
 | 2 | `2_Assess_completeness_ambiguity_complementarity.Rmd` | Quantify database completeness, sequence ambiguity and its sources, haplotypic depth, and primer complementarity | Figs 1-2, Figs S2-S25, Table S1 |
-| 3 | `3_Drivers_of_database_omission.Rmd` | Fit bayesian models of database inclusion, diagnostics and marginal effects | Fig. 3, Figs S26-S50, Tables S2-S3, fitted models in `output/models/` |
+| 3 | `3_Drivers_of_database_omission.Rmd` | Fit Bayesian models of database inclusion, diagnostics and marginal effects | Fig. 3, Figs S26-S50, Tables S2-S3, fitted models in `output/models/` |
 | 4 | `4_Barcoding_priorities.Rmd` | Derive a Barcoding Priority Score, priority lists and spatial prioritisation maps | Figs 4-5, Figs S51-S53, Tables S4-S5 |
 
-An fifth document, `5_Website.Rmd`, prepares the data for the [website](#interactive-website) that can be used to engage interactively with the priority lists and download reference datasets.
+A fifth document, `5_Website.Rmd`, prepares the data for the [website](#interactive-website) that can be used to engage interactively with the priority lists and download reference datasets.
 
 Each step saves the objects needed by later steps to `output/intermediate/`, and each later step loads only the objects it uses, listed at the top of the document. The statistics reported in the main text are calculated in specific chunks ("Statistics reported in the main text") and appear in the rendered reports in `output/reports/`.
 

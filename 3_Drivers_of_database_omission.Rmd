@@ -14,7 +14,7 @@ source(here::here("R", "figures.R"))
 
 # Welcome
 
-This is Part 3 of the analysis for the paper *"Knowledge Gaps and Sequencing Priorities for Mammalian eDNA Metabarcoding in the World's Largest Tropical Forest Country"*. It uses the species data prepared in `1_Prepare_data.Rmd` and the database completeness from `2_Assess_completeness_ambiguity_complementarity.Rmd`.
+This is Part 3 of the analysis for the paper *"Knowledge Gaps and Sequencing Priorities for Mammalian eDNA Metabarcoding in the World's Largest Tropical Country"*. It uses the species data prepared in `1_Prepare_data.Rmd` and the database completeness from `2_Assess_completeness_ambiguity_complementarity.Rmd`.
 
 In this document, we model which species traits drive the inclusion of Brazilian mammals in reference databases, using Bayesian logistic regression with and without phylogenetic correction.
 

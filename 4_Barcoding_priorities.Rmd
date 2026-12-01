@@ -14,7 +14,7 @@ source(here::here("R", "figures.R"))
 
 # Welcome
 
-This is Part 4 of the analysis for the paper *"Knowledge Gaps and Sequencing Priorities for Mammalian eDNA Metabarcoding in the World's Largest Tropical Forest Country"*. It uses the species data prepared in `1_Prepare_data.Rmd` and the phylogenetic model of database inclusion fitted in `3_Drivers_of_database_omission.Rmd`.
+This is Part 4 of the analysis for the paper *"Knowledge Gaps and Sequencing Priorities for Mammalian eDNA Metabarcoding in the World's Largest Tropical Country"*. It uses the species data prepared in `1_Prepare_data.Rmd` and the phylogenetic model of database inclusion fitted in `3_Drivers_of_database_omission.Rmd`.
 
 In this document, we calculate a Barcoding Priority Score (BPS) for each Brazilian mammal species, from a global and a local (Brazilian) perspective, assign species to priority categories, and map the spatial distribution of barcoding priorities across Brazil.
 
@@ -111,6 +111,8 @@ We combine each species' probability of being omitted from reference databases, 
 - **Probability of omission (PO):** a value between 0 and 1, where 0 means the species is certainly included in eDNA reference databases and 1 means it is certainly omitted. We draw 1000 samples from the posterior distribution of each species' predicted probability of inclusion, pooled across primers, and take one minus their median and 95% credible interval.
 
 - **Extinction risk (GE2 and LE2):** the probability of extinction over a 50-year horizon, based on the IUCN Red List for the global perspective (GE2) and on SALVE, the Brazilian national red list, for the local perspective (LE2). Red List categories are converted to extinction probabilities following Mooers et al. (2008) and Gumbs et al. (2023): Critically Endangered, 0.97; Endangered, 0.485; Vulnerable, 0.2425; Near Threatened, 0.12125; Least Concern, 0.060625. Following Gumbs et al. (2023), extinction probabilities are drawn from a distribution around each category value. For Data Deficient and unassessed species, they are drawn from the distribution across all categories. Extinct species receive an extinction probability of 1.
+
+  > **Note:** In the paper, the local perspective is called the national perspective, and LE2 is called NE2.
 
 - **Evolutionary distinctiveness (ED2):** the amount of evolutionary history a species represents, accounting for the extinction risk of its relatives (Gumbs et al. 2023). It is calculated from the global phylogeny (global perspective) and from the phylogeny of Brazilian mammals only (local perspective), across 100 phylogenetic trees and 100 draws of extinction probabilities per tree.
 
