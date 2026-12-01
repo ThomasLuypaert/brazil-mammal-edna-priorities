@@ -88,7 +88,7 @@ load_step("4_Barcoding_priorities", c(
 ```{r}
 
 site_version <- "1.1.0"
-zenodo_doi   <- "10.5281/zenodo.23365811"
+zenodo_doi   <- "10.5281/zenodo.23365810"
 repository   <- "https://github.com/ThomasLuypaert/brazil-mammal-edna-priorities"
 article_doi  <- ""                    # ADD HERE ONCE PUBLISHED
 

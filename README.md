@@ -4,7 +4,7 @@ Code and data for:
 
 > Luypaert T., Peres C.A., Farias I.P., Hrbek T. & Haugaasen T. (2026). Knowledge gaps and sequencing priorities for mammalian eDNA metabarcoding in the world's largest tropical country. *Nature Communications* [in review].
 
-Archived version (Zenodo): [10.5281/zenodo.23365811](https://doi.org/10.5281/zenodo.23365811)\
+Archived version (Zenodo): [10.5281/zenodo.23365810](https://doi.org/10.5281/zenodo.23365810)\
 Interactive website: <https://thomasluypaert.github.io/brazil-mammal-edna-priorities/>
 
 ## Overview
